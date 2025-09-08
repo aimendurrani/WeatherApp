@@ -1,0 +1,41 @@
+<div class="card flex justify-content-center">
+    <p-card>
+        <div class="header-section">
+            <h2>Weather App</h2>
+            <span class="search-section"> <!--seach and save-->
+                <input placeholder="Enter city" pInputText id="search" [(ngModel)]="city" />
+                <p-button label="Search" (onClick)="searchCity()" />
+                <p-button label="Save Search" (onClick)="saveCity()" />
+            </span>
+        </div>
+
+        <div class=" weather-app">
+            <div class="card-container">
+                <!-- left col -->
+                <div class="left-column">
+                    <!--current weather-->
+                    <app-weather-card [weather]="weatherData?.current_weather"></app-weather-card>
+
+                    <!--searched cities-->
+                    <p-card header="Searched Cities" class="card searched-cities-card">
+                        <div class="cities-grid" *ngIf="savedCities.length > 0; else noCities">
+                            <div class="city-card" *ngFor="let c of savedCities">{{ c }}
+                            </div>
+                        </div>
+                        <ng-template #noCities>
+                            <p class="no-cities">No saved cities yet!</p>
+                        </ng-template>
+                    </p-card>
+                </div>
+
+                <!--right col-->
+                <div class="right-column">
+                    <!--todays highlight-->
+                    <app-highlights-card [highlightsData]="weatherData"></app-highlights-card>
+                    <!--5 day forecast-->
+                    <app-forecast-card [forecast]="weatherData"></app-forecast-card>
+                </div>
+            </div>
+        </div>
+    </p-card>
+</div>

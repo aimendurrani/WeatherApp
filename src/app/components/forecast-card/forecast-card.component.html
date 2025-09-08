@@ -1,0 +1,18 @@
+<p-card header="5-Day Forecast" class="forecast-wrapper">
+    <div class="forecast-grid">
+        <div class="forecast-day" *ngFor="let day of dailyForecast; let i = index">
+
+            <!-- day -->
+            <h4>{{ getDayName(day.date, i) }}</h4>
+            <small>{{ getFullDate(day.date) }}</small>
+            <!--emoji-->
+            <div class="emoji">
+                {{ getWeatherEmoji(day.code) }}
+            </div>
+            <!--temp-->
+            <p>🌡️ Max: {{ day.max }}°C</p>
+            <p>❄️ Min: {{ day.min }}°C</p>
+
+        </div>
+    </div>
+</p-card>

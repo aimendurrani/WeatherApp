@@ -1,0 +1,38 @@
+<p-card header="Today's Highlights" class="card highlight-card">
+    <div class="highlights" *ngIf="highlightsData">
+
+        <!-- temp-->
+        <div class="highlight-item" *ngIf="highlightsData.current_weather?.temperature">
+            <h4>Temperature</h4>
+            <p>
+                {{ getWeatherEmoji(highlightsData.current_weather.weathercode) }}
+                {{ highlightsData.current_weather.temperature }}°C
+            </p>
+        </div>
+
+        <!-- wind -->
+        <div class="highlight-item" *ngIf="highlightsData.current_weather?.windspeed">
+            <h4>Wind Speed</h4>
+            <p>💨 {{ highlightsData.current_weather.windspeed }} km/h</p>
+        </div>
+
+        <!-- humidity -->
+        <div class="highlight-item" *ngIf="highlightsData.daily?.relative_humidity_2m_max?.[0]">
+            <h4>Humidity</h4>
+            <p>💧 {{ highlightsData.daily.relative_humidity_2m_max[0] }}%</p>
+        </div>
+
+        <!-- sunrise -->
+        <div class="highlight-item" *ngIf="highlightsData.daily?.sunrise?.[0]">
+            <h4>Sunrise</h4>
+            <p>🌅 {{ highlightsData.daily.sunrise[0] | date:'shortTime' }}</p>
+        </div>
+
+        <!-- sunset -->
+        <div class="highlight-item" *ngIf="highlightsData.daily?.sunset?.[0]">
+            <h4>Sunset</h4>
+            <p>🌇 {{ highlightsData.daily.sunset[0] | date:'shortTime' }}</p>
+        </div>
+
+    </div>
+</p-card>

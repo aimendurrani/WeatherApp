@@ -1,0 +1,10 @@
+<p-card header="Current Weather" class="card current-weather-card">
+
+    <div *ngIf="weather" class="weather-grid">
+        <h3>{{ weather.temperature }} °C</h3>
+        <span class="emoji">{{ getWeatherEmoji(weather.weathercode) }}</span>
+        <p>💨 Wind: {{ weather.windspeed }} km/h</p>
+        <p>🌡️ Feels like: {{ weather.apparent_temperature }} °C</p>
+    </div>
+
+</p-card>
